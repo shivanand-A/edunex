@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="EduNex is your AI-powered learning workspace for courses, classes, practice, and progress.">
+    <title>EduNex | Your learning workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-screen" id="auth-screen">
+      <section class="auth-story">
+        <a class="auth-brand" href="#" aria-label="EduNex home"><span class="brand-mark">e</span><span>edu<span class="brand-accent">nex</span></span></a>
+        <div class="auth-story-copy">
+          <span class="auth-story-kicker"><i></i> LEARNING THAT MOVES WITH YOU</span>
+          <h1>A brighter way<br>to <em>learn.</em></h1>
+          <p>One thoughtful space for your courses, live classes, ideas, and next big breakthrough.</p>
+          <div class="auth-feature-pills"><span>Courses that fit your goals</span><span>A tutor when you need one</span><span>Progress you can feel</span></div>
+        </div>
+        <div class="auth-learning-art" aria-hidden="true">
+          <div class="auth-art-ring auth-ring-one"></div><div class="auth-art-ring auth-ring-two"></div>
+          <div class="auth-art-book"><span>e</span><i></i><i></i><i></i></div>
+          <div class="auth-progress-float"><span class="auth-float-icon">✦</span><span><strong>Your week is growing</strong><small>4 lessons · 2.5 hours</small></span><b>↗</b></div>
+          <span class="auth-art-star auth-star-one">✧</span><span class="auth-art-star auth-star-two">✦</span>
+        </div>
+        <div class="auth-story-footer"><span>Learn at your pace.</span><span>Grow in your own direction.</span></div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-panel-top"><span class="auth-top-note">YOUR NEXT CHAPTER STARTS HERE</span><div class="auth-panel-tools"><div class="reading-control-wrap"><button class="icon-button reading-settings-trigger" type="button" data-reading-toggle aria-expanded="false" aria-label="Reading settings" title="Text size and contrast">Aa</button><section class="reading-settings" data-reading-menu hidden aria-label="Reading settings"><p>Text size</p><div class="font-size-options" role="group" aria-label="Text size"><button type="button" data-font-size-choice="small" aria-pressed="false">Small</button><button type="button" data-font-size-choice="normal" aria-pressed="true">Medium</button><button type="button" data-font-size-choice="large" aria-pressed="false">Large</button></div><button class="contrast-toggle" type="button" data-contrast-toggle aria-pressed="false"><span>Stronger text</span><span class="contrast-state">Off</span></button></section></div><label class="auth-theme-wrap"><span>Theme</span><select id="auth-theme-select" aria-label="Choose website theme"><option value="forest">Forest</option><option value="lavender">Lavender</option><option value="night">Midnight</option></select></label></div></div>
+        <div class="auth-card">
+          <span class="auth-card-mark">✦</span>
+          <p class="eyebrow" id="auth-kicker">WELCOME BACK</p>
+          <h2 id="auth-title">Good to see you.</h2>
+          <p class="auth-subtitle" id="auth-subtitle">Sign in and pick up right where your curiosity left off.</p>
+          <form id="auth-form">
+            <label class="auth-field auth-create-only" id="auth-name-field" hidden><span>Full name</span><input id="auth-name" type="text" placeholder="e.g. Jordan Lee" autocomplete="name" minlength="2" maxlength="80"></label>
+            <label class="auth-field auth-create-only" id="auth-username-field" hidden><span>Username</span><span class="auth-username-input"><i>@</i><input id="auth-username" type="text" placeholder="jordanlee" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9._-]+" title="Use 3–20 letters, numbers, dots, underscores, or hyphens"></span></label>
+            <label class="auth-field"><span id="auth-identifier-label">Email or username</span><input id="auth-identifier" type="text" placeholder="you@example.com or username" autocomplete="username" required></label>
+            <label class="auth-field"><span>Password</span><span class="auth-password-input"><input id="auth-password" type="password" placeholder="At least 8 characters" autocomplete="current-password" minlength="8" required><button id="auth-password-toggle" type="button" aria-label="Show password">Show</button></span></label>
+            <div class="auth-options"><span class="auth-password-hint">Passwords are never stored in plain text.</span><span class="auth-secure-note"><i></i> Secure sign-in</span></div>
+            <button class="button auth-submit" id="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          </form>
+          <div class="auth-divider"><span></span><small>OR</small><span></span></div>
+          <button class="auth-demo-button" id="auth-demo" type="button"><span>Explore the demo</span><span aria-hidden="true">↗</span></button>
+          <p class="auth-switch"><span id="auth-switch-copy">New to EduNex?</span> <button id="auth-mode-switch" type="button">Create an account</button></p>
+        </div>
+        <p class="auth-panel-footer">By continuing, you agree to learn something new today. <span>✦</span></p>
+      </section>
+    </main>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="EduNex home">
+          <span class="brand-mark" aria-hidden="true">e</span>
+          <span>edu<span class="brand-accent">nex</span></span>
+        </a>
+        <div class="workspace-picker">
+          <button class="workspace-switcher" id="workspace-switcher" type="button" aria-expanded="false" aria-controls="workspace-menu">
+          <span class="workspace-icon" aria-hidden="true">✦</span>
+          <span><strong id="workspace-name">Learning space</strong><small id="workspace-role">Student workspace</small></span>
+          <span class="switcher-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="workspace-menu" id="workspace-menu" role="group" aria-label="Choose a workspace" hidden>
+            <button type="button" data-workspace="student"><span class="workspace-option-icon student-option">S</span><span><strong>Student</strong><small>Learning dashboard</small></span><span class="workspace-check"></span></button>
+            <button type="button" data-workspace="instructor"><span class="workspace-option-icon instructor-option">T</span><span><strong>Instructor preview</strong><small>Courses and reviews</small></span><span class="workspace-check"></span></button>
+            <button type="button" data-workspace="admin"><span class="workspace-option-icon admin-option">A</span><span><strong>Admin preview</strong><small>Platform overview</small></span><span class="workspace-check"></span></button>
+          </div>
+        </div>
+        <p class="nav-label" id="nav-category">LEARN</p>
+        <nav class="side-nav" aria-label="Learning navigation">
+          <button class="nav-item is-active" type="button" data-view="overview" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">▦</span>Overview</button>
+          <button class="nav-item" type="button" data-view="courses" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">▤</span>My courses<span class="nav-count">4</span></button>
+          <button class="nav-item" type="button" data-view="quiz" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">✓</span>Training studio</button>
+          <button class="nav-item" type="button" data-view="assignments" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">▣</span>Assignments<span class="nav-count" id="assignment-count">2</span></button>
+          <button class="nav-item" type="button" data-view="analytics" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">⌁</span>Analytics</button>
+          <button class="nav-item" type="button" data-view="live" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">◉</span>Live classes<span class="live-dot"></span></button>
+          <button class="nav-item" type="button" data-view="certificates" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">♧</span>Certificates</button>
+          <button class="nav-item premium-nav-item" type="button" data-view="premium" data-workspace-nav="student"><span class="nav-icon" aria-hidden="true">✦</span>EduNex Premium<span class="premium-nav-tag">PLUS</span></button>
+          <button class="nav-item" type="button" data-view="instructor" data-workspace-nav="instructor" hidden><span class="nav-icon" aria-hidden="true">▧</span>Instructor studio</button>
+          <button class="nav-item" type="button" data-view="admin" data-workspace-nav="admin" hidden><span class="nav-icon" aria-hidden="true">⌘</span>Admin console</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-course" data-workspace-only="student">
+          <div class="sidebar-course-top"><span class="live-indicator"></span> UP NEXT</div>
+          <strong>Organic Chemistry</strong>
+          <span>Live class · Today, 3:30 PM</span>
+          <button class="sidebar-class-link" type="button" data-open-view="live">View class <span aria-hidden="true">↗</span></button>
+        </div>
+        <button class="sidebar-premium-cta" type="button" data-open-view="premium"><span class="sidebar-premium-icon">✦</span><span><strong>Make your next leap</strong><small>Explore EduNex Premium</small></span><span aria-hidden="true">↗</span></button>
+        <button class="sidebar-profile profile-trigger" type="button" aria-label="Sign in or create profile">
+          <span class="avatar avatar-small" data-avatar>GL</span>
+          <span class="profile-copy"><strong data-display-name>Guest learner</strong><small data-handle>@set-username</small></span>
+          <span class="profile-more" aria-hidden="true">···</span>
+        </button>
+        <p class="sidebar-note" id="connection-label">Checking database…</p>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumbs"><span>Learning space</span><span aria-hidden="true">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications" data-notification>
+              <span aria-hidden="true">♧</span><i></i>
+            </button>
+            <div class="reading-control-wrap"><button class="icon-button reading-settings-trigger" type="button" data-reading-toggle aria-expanded="false" aria-label="Reading settings" title="Text size and contrast">Aa</button><section class="reading-settings" data-reading-menu hidden aria-label="Reading settings"><p>Text size</p><div class="font-size-options" role="group" aria-label="Text size"><button type="button" data-font-size-choice="small" aria-pressed="false">Small</button><button type="button" data-font-size-choice="normal" aria-pressed="true">Medium</button><button type="button" data-font-size-choice="large" aria-pressed="false">Large</button></div><button class="contrast-toggle" type="button" data-contrast-toggle aria-pressed="false"><span>Stronger text</span><span class="contrast-state">Off</span></button></section></div>
+            <button class="icon-button theme-cycle" id="theme-cycle" type="button" aria-label="Change theme" title="Change theme">◐</button>
+            <button class="icon-button sign-out-button" id="sign-out" type="button" aria-label="Sign out" title="Sign out">⇥</button>
+            <button class="top-profile profile-trigger" type="button" aria-label="Sign in or create profile">
+              <span class="avatar" data-avatar>GL</span>
+              <span class="profile-copy"><strong data-display-name>Guest learner</strong><small data-handle>@set-username</small></span>
+              <span class="profile-chevron" aria-hidden="true">⌄</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <section class="app-view is-visible" id="view-overview" aria-labelledby="welcome-title">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING, IN ONE PLACE</p>
+                <h1 id="welcome-title">Good morning, <span id="welcome-name">Learner</span><span class="wave" aria-hidden="true">✦</span></h1>
+                <p class="welcome-subtitle">A little progress today goes a long way. Here’s your learning snapshot.</p>
+              </div>
+              <button class="button button-outline profile-trigger" type="button"><span aria-hidden="true">＋</span> Set your username</button>
+            </div>
+
+            <section class="focus-banner" aria-label="Weekly learning goal">
+              <div class="focus-copy">
+                <span class="focus-kicker"><span aria-hidden="true">✦</span> YOUR WEEKLY FOCUS</span>
+                <h2>Small steps add up<br>to <em>big things.</em></h2>
+                <p>You’re building a learning habit. Keep your momentum going with a lesson today.</p>
+                <button class="button button-light" type="button" data-open-view="courses">Continue learning <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="focus-visual" aria-hidden="true">
+                <div class="focus-orbit orbit-one"></div><div class="focus-orbit orbit-two"></div>
+                <div class="focus-plant"><i></i><i></i><i></i><i></i><span></span></div>
+                <div class="focus-note"><span class="note-spark">✦</span><span><strong>One lesson at a time</strong><small>You’ve got this.</small></span></div>
+              </div>
+              <div class="focus-goal"><span>WEEKLY GOAL</span><strong><b>2</b> / 3 days</strong><div class="goal-track"><i></i></div><small>One more day to reach your goal</small></div>
+            </section>
+
+            <section class="stats-grid" aria-label="Learning summary">
+              <article class="stat-card"><div class="stat-heading"><span>Day streak</span><span class="stat-icon icon-peach" aria-hidden="true">✦</span></div><strong>6 <small>days</small></strong><p><span class="trend-up">↑ 2</span> from last week</p></article>
+              <article class="stat-card"><div class="stat-heading"><span>Avg. progress</span><span class="stat-icon icon-green" aria-hidden="true">◔</span></div><strong>58<small>%</small></strong><p>Across 4 active courses</p></article>
+              <article class="stat-card"><div class="stat-heading"><span>Last quiz score</span><span class="stat-icon icon-blue" aria-hidden="true">✓</span></div><strong>87<small>/100</small></strong><p><span class="trend-up">↑ 5 pts</span> from your last quiz</p></article>
+              <article class="stat-card"><div class="stat-heading"><span>Certificates</span><span class="stat-icon icon-gold" aria-hidden="true">♧</span></div><strong>1 <small>earned</small></strong><p>Keep learning to earn more</p></article>
+            </section>
+
+            <div class="dashboard-grid">
+              <section class="panel courses-panel" aria-labelledby="continue-title">
+                <div class="panel-heading">
+                  <div><p class="panel-kicker">PICK UP WHERE YOU LEFT OFF</p><h2 id="continue-title">Continue learning</h2></div>
+                  <button class="subtle-link" type="button" data-open-view="courses">All courses <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="learning-list" id="learning-list"></div>
+              </section>
+              <div class="right-column">
+                <section class="panel tutor-insight" aria-labelledby="insight-title">
+                  <div class="insight-heading"><span class="ai-mark" aria-hidden="true">✦</span><span><p class="panel-kicker">YOUR AI TUTOR</p><h2 id="insight-title">A learning nudge</h2></span><span class="online-pill">ONLINE</span></div>
+                  <p class="insight-message">You’re making steady progress in <strong>Design foundations</strong>. Try a quick review of color theory before your next lesson.</p>
+                  <button class="tutor-open-link" type="button" data-open-tutor>Ask your tutor <span aria-hidden="true">↗</span></button>
+                </section>
+                <section class="panel activity-panel" aria-labelledby="activity-title">
+                  <div class="panel-heading compact"><div><p class="panel-kicker">NICE WORK SO FAR</p><h2 id="activity-title">This week</h2></div><span class="activity-total">2.5h</span></div>
+                  <div class="activity-chart" aria-label="Study activity from Monday to Sunday">
+                    <div class="activity-bar"><span style="--bar-height:42%"></span><small>M</small></div><div class="activity-bar"><span style="--bar-height:67%"></span><small>T</small></div><div class="activity-bar"><span style="--bar-height:31%"></span><small>W</small></div><div class="activity-bar"><span style="--bar-height:82%"></span><small>T</small></div><div class="activity-bar"><span style="--bar-height:54%"></span><small>F</small></div><div class="activity-bar is-today"><span style="--bar-height:23%"></span><small>S</small></div><div class="activity-bar"><span style="--bar-height:8%"></span><small>S</small></div>
+                  </div>
+                  <div class="activity-caption"><span>0 min</span><span>Daily study time</span><span>60 min</span></div>
+                </section>
+                <section class="panel focus-session" id="focus-session" aria-labelledby="focus-title">
+                  <div class="focus-session-heading">
+                    <span class="focus-session-icon" aria-hidden="true">◷</span>
+                    <span><p class="panel-kicker">MAKE A LITTLE SPACE</p><h2 id="focus-title">Focus sprint</h2></span>
+                    <span class="focus-streak" id="focus-streak">✦ 0/3</span>
+                  </div>
+                  <p class="focus-session-copy">One thing at a time. Pick a session and give your attention a place to land.</p>
+                  <div class="focus-clock" id="focus-clock" style="--timer-fill: 0deg">
+                    <span id="focus-timer" aria-live="polite">25:00</span>
+                    <small>MINUTES LEFT</small>
+                  </div>
+                  <div class="focus-presets" role="group" aria-label="Focus session length">
+                    <button type="button" data-focus-minutes="15">15 min</button>
+                    <button class="is-active" type="button" data-focus-minutes="25">25 min</button>
+                    <button type="button" data-focus-minutes="45">45 min</button>
+                  </div>
+                  <div class="focus-session-actions">
+                    <button class="button focus-start" id="focus-toggle" type="button">Start focus <span aria-hidden="true">→</span></button>
+                    <button class="icon-button focus-reset" id="focus-reset" type="button" aria-label="Reset focus timer">↻</button>
+                  </div>
+                  <p class="focus-status" id="focus-status" aria-live="polite">Your next 25 minutes are yours.</p>
+                </section>
+              </div>
+            </div>
+            <section class="panel recommendations-panel">
+              <div class="panel-heading"><div><p class="panel-kicker">CURATED FOR YOUR NEXT STEP</p><h2>Courses to explore</h2></div><button class="subtle-link" type="button" data-open-view="courses">Explore all <span aria-hidden="true">→</span></button></div>
+              <div class="recommendation-grid" id="recommendation-grid"></div>
+            </section>
+            <section class="panel dashboard-deadlines">
+              <div class="panel-heading"><div><p class="panel-kicker">KEEP YOUR MOMENTUM</p><h2>Coming up next</h2></div><button class="subtle-link" type="button" data-open-view="assignments">All assignments <span aria-hidden="true">→</span></button></div>
+              <div id="dashboard-assignments" class="dashboard-assignment-list"></div>
+            </section>
+          </section>
+
+          <section class="app-view" id="view-courses" aria-labelledby="courses-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">YOUR PERSONAL CLASSROOM</p><h1 id="courses-title">My courses</h1><p>Keep building skills at a pace that works for you.</p></div><span class="course-count-badge" id="course-count">6 courses</span></div>
+            <div class="course-toolbar">
+              <div class="filter-tabs" role="group" aria-label="Filter courses"><button class="filter-chip is-active" type="button" data-filter="All">All</button><button class="filter-chip" type="button" data-filter="In progress">In progress</button><button class="filter-chip" type="button" data-filter="Not started">Not started</button></div>
+              <label class="course-category-select"><span class="sr-only">Filter by subject</span><select id="course-category-filter" aria-label="Filter by subject"><option value="">All subjects</option></select></label>
+              <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Search courses</span><input id="course-search" type="search" placeholder="Search courses" autocomplete="off"></label>
+            </div>
+            <div class="full-course-grid" id="full-course-grid"></div>
+            <p class="empty-state" id="course-empty" hidden>No courses match that search. Try a different title.</p>
+          </section>
+
+          <section class="app-view" id="view-quiz" aria-labelledby="quiz-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">PRACTICE MAKES PROGRESS</p><h1 id="quiz-title">Training studio</h1><p>Short practice sessions help new ideas stick.</p></div><span class="course-count-badge">Adaptive learning</span></div>
+            <section class="training-hero">
+              <div class="training-hero-copy"><p class="panel-kicker">YOUR PERSONAL TRAINING LAB</p><h2>Build skills that <em>stick.</em></h2><p>Choose a subject and a practice style. EduNex adjusts the session to your pace and gives you useful feedback as you go.</p><label class="training-topic-picker"><span>Choose a subject</span><select id="training-topic"><option value="Mathematics">Mathematics</option><option value="Science">Science</option><option value="Technology">Technology</option><option value="Design">Design</option><option value="all">All subjects</option></select></label></div>
+              <div class="training-hero-visual"><img src="/images/training-lab.svg" alt=""><span class="training-orbit-tag">LEARN · PRACTICE · GROW</span></div>
+            </section>
+            <div class="training-toolbar"><div class="training-mode-picker" role="group" aria-label="Choose a training mode"><button class="training-mode is-active" type="button" data-training-mode="adaptive"><span>✦</span><span><strong>Adaptive</strong><small>Personal feedback</small></span></button><button class="training-mode" type="button" data-training-mode="timed"><span>◷</span><span><strong>Speed round</strong><small>Two-minute sprint</small></span></button><button class="training-mode premium-mode" type="button" data-training-mode="deep"><span>✧</span><span><strong>Deep review</strong><small>Detailed explanations</small><i class="mode-lock">PLUS</i></span></button></div><div class="training-session-actions"><span class="training-mode-description" id="training-mode-description">Learn at your own pace with instant feedback.</span><span class="training-countdown" id="training-countdown" hidden>02:00</span><button class="training-reset" id="training-reset" type="button">New session ↻</button></div></div>
+            <div class="quiz-layout"><div class="panel quiz-panel" id="quiz-container"></div><aside class="panel quiz-side"><span class="quiz-side-icon">✓</span><p class="panel-kicker">QUICK PRACTICE</p><h2 id="training-topic-title">Mathematics</h2><p id="training-side-copy">Warm up with a few questions and strengthen your understanding with every attempt.</p><div class="quiz-fact"><span>Questions</span><strong id="training-question-count">3</strong></div><div class="quiz-fact"><span>Session</span><strong id="training-session-name">Adaptive</strong></div><div class="quiz-side-note">Your practice stays on this device in this preview. Deep Review is included with Premium.</div><button class="training-premium-link" type="button" data-open-view="premium">Explore Premium <span aria-hidden="true">↗</span></button></aside></div>
+          </section>
+
+          <section class="app-view" id="view-live" aria-labelledby="live-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">LEARN TOGETHER, WHEREVER YOU ARE</p><h1 id="live-title">Live classes</h1><p>Join a session or catch up with your class schedule.</p></div><span class="live-status"><i></i> 1 class happening today</span></div>
+            <div class="live-feature panel">
+              <div class="live-feature-art"><div class="live-art-orbit"></div><span class="live-art-icon">◉</span><span class="live-art-label">LIVE SESSION</span></div>
+              <div class="live-feature-copy"><span class="live-pill"><i></i> TODAY · 3:30 PM</span><h2>Organic Chemistry<br><em>Q&amp;A and review</em></h2><p>Join Dr. A. Rao and your classmates for a guided review of reaction mechanisms and the questions you’ve been working on.</p><div class="instructor-row"><span class="instructor-avatar">AR</span><span><strong>Dr. A. Rao</strong><small>Course instructor · 142 attending</small></span></div><button class="button" type="button" data-join-class>Join live class <span aria-hidden="true">↗</span></button></div>
+            </div>
+            <div class="panel schedule-panel"><div class="panel-heading"><div><p class="panel-kicker">UPCOMING ON YOUR CALENDAR</p><h2>More sessions</h2></div><span class="schedule-date" id="schedule-date"></span></div><div class="schedule-row"><span class="schedule-time">THU<br><strong>10:00</strong></span><span class="schedule-icon schedule-purple">✧</span><span class="schedule-copy"><strong>Design critique: share your work</strong><small>Design foundations · With Maya Chen</small></span><span class="schedule-duration">45 min</span><button class="icon-button schedule-action" type="button" aria-label="View design class" data-schedule>↗</button></div><div class="schedule-row"><span class="schedule-time">FRI<br><strong>14:00</strong></span><span class="schedule-icon schedule-blue">⌘</span><span class="schedule-copy"><strong>Getting started with JavaScript</strong><small>Your first steps in coding · With Sam Okafor</small></span><span class="schedule-duration">60 min</span><button class="icon-button schedule-action" type="button" aria-label="View coding class" data-schedule>↗</button></div></div>
+          </section>
+
+          <section class="app-view" id="view-certificates" aria-labelledby="certificates-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">CELEBRATE HOW FAR YOU’VE COME</p><h1 id="certificates-title">Certificates</h1><p>Your completed learning, collected in one place.</p></div><span class="course-count-badge">1 earned</span></div>
+            <div class="certificate-grid">
+              <article class="certificate-card earned-certificate"><div class="certificate-top"><span class="certificate-seal">e</span><span class="earned-tag">COMPLETED</span></div><p class="panel-kicker">COURSE CERTIFICATE</p><h2>Foundations of<br>creative thinking</h2><p class="certificate-meta">Awarded to <strong data-display-name>Guest learner</strong></p><div class="certificate-footer"><span>EduNex Learning</span><span>EN · 2026</span></div></article>
+              <article class="certificate-card certificate-locked"><span class="locked-icon">✧</span><p class="panel-kicker">YOUR NEXT MILESTONE</p><h2>Design foundations</h2><p>Complete the course to earn your next certificate.</p><div class="locked-progress"><span></span></div><small>3 of 8 lessons completed</small><button class="subtle-link" type="button" data-open-view="courses">Continue course <span aria-hidden="true">→</span></button></article>
+            </div>
+            <div class="certificate-help"><span class="help-icon">i</span><p><strong>Certificates reflect your progress.</strong><br>Complete a course to unlock a certificate you can celebrate and share.</p></div>
+          </section>
+
+          <section class="app-view premium-view" id="view-premium" aria-labelledby="premium-title" hidden>
+            <section class="premium-hero">
+              <div class="premium-hero-copy"><p class="premium-kicker"><span>✦</span> EDUNEX PLUS</p><h1 id="premium-title">Make room for your <em>next big leap.</em></h1><p>Get the space, guidance, and momentum to take your learning further.</p><div class="premium-hero-points"><span>✦ Learn without limits</span><span>✦ Practice with a personal coach</span><span>✦ Celebrate every milestone</span></div><button class="premium-hero-button" type="button" data-scroll-plans>Explore plans <span aria-hidden="true">↓</span></button></div>
+              <div class="premium-hero-art"><img src="/images/premium-learning.svg" alt="Colorful learning cards and a glowing path"><span class="premium-art-sticker">YOUR NEXT CHAPTER</span></div>
+            </section>
+            <div class="premium-section-heading" id="premium-plans"><div><p class="eyebrow">A PLAN FOR EVERY LEARNER</p><h2>Choose your learning pace</h2><p>Start free or unlock more ways to grow with Premium.</p></div><div class="billing-switch" role="group" aria-label="Billing period"><button class="is-active" type="button" data-billing="monthly" aria-pressed="true">Monthly</button><button type="button" data-billing="yearly" aria-pressed="false">Yearly <span>Save 30%</span></button></div></div>
+            <div class="premium-plan-grid">
+              <article class="plan-card free-plan"><div class="plan-card-heading"><span class="plan-icon">◌</span><span class="plan-label">START HERE</span></div><h3>Free</h3><p class="plan-description">A bright start for curious minds.</p><p class="plan-price"><strong>₹0</strong><span>forever</span></p><button class="plan-button plan-button-light" type="button" data-free-plan>Current plan</button><ul><li>Explore the course library</li><li>Practice with core training modes</li><li>Track your learning progress</li><li>Join community classes</li></ul></article>
+              <article class="plan-card premium-plan"><div class="plan-card-heading"><span class="plan-icon">✦</span><span class="plan-label">FOR YOUR NEXT LEVEL</span><span class="popular-tag">MOST POPULAR</span></div><h3>EduNex Premium</h3><p class="plan-description">More focus, deeper practice, bigger possibilities.</p><p class="premium-plan-status">Available in this preview</p><p class="plan-price"><strong id="premium-price">₹299</strong><span id="premium-period">/ month</span></p><p class="plan-billing-note" id="premium-billing-note">Billed monthly · sample pricing</p><button class="plan-button plan-button-premium" id="premium-subscribe" type="button">Start Premium preview <span aria-hidden="true">↗</span></button><ul><li>Everything in Free</li><li>Deep Review training with guided explanations</li><li>Unlimited personalized practice sessions</li><li>Advanced progress insights</li><li>Downloadable course certificates</li><li>Priority learning support</li></ul></article>
+            </div>
+            <p class="premium-checkout-note"><span>ⓘ</span> Preview plan only. Checkout is not connected yet, and no payment will be taken.</p>
+            <section class="premium-benefit-grid"><article><span>01</span><h3>Practice with purpose</h3><p>Choose a training style that matches your energy and go deeper when you are ready.</p></article><article><span>02</span><h3>See your growth clearly</h3><p>Build a richer picture of your habits, strengths, and next steps.</p></article><article><span>03</span><h3>Keep your momentum</h3><p>Turn small learning sessions into skills you can use in real life.</p></article></section>
+          </section>
+
+          <section class="app-view" id="view-assignments" aria-labelledby="assignments-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">YOUR NEXT STEPS, ALL IN ONE PLACE</p><h1 id="assignments-title">Assignments &amp; exams</h1><p>Keep track of due dates, submit your work, and see what you’ve completed.</p></div><button class="button" type="button" data-open-view="quiz">Practice for an exam <span aria-hidden="true">→</span></button></div>
+            <div class="assignment-summary" id="assignment-summary"></div>
+            <div class="assignment-toolbar">
+              <div class="filter-tabs" role="group" aria-label="Filter assignments"><button class="assignment-filter is-active" type="button" data-assignment-filter="All">All work</button><button class="assignment-filter" type="button" data-assignment-filter="To do">To do</button><button class="assignment-filter" type="button" data-assignment-filter="Submitted">Submitted</button><button class="assignment-filter" type="button" data-assignment-filter="Graded">Graded</button></div>
+              <span class="assignment-sort-label">Sorted by due date <span aria-hidden="true">↓</span></span>
+            </div>
+            <div class="assignment-list" id="assignment-list"></div>
+            <p class="empty-state" id="assignment-empty" hidden>No work in this view. You’re all caught up.</p>
+          </section>
+
+          <section class="app-view" id="view-analytics" aria-labelledby="analytics-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">YOUR EFFORT, MADE VISIBLE</p><h1 id="analytics-title">Learning analytics</h1><p>See your habits, course progress, and the skills you’re building.</p></div><span class="course-count-badge">Personal overview</span></div>
+            <div class="analytics-range" role="group" aria-label="Choose analytics time range"><button class="analytics-range-button is-active" type="button" data-range="week">This week</button><button class="analytics-range-button" type="button" data-range="month">This month</button><button class="analytics-range-button" type="button" data-range="term">This term</button></div>
+            <div class="analytics-stats" id="analytics-stats"></div>
+            <div class="analytics-layout">
+              <section class="panel analytics-chart-panel"><div class="panel-heading"><div><p class="panel-kicker">SHOWING YOUR RHYTHM</p><h2 id="analytics-chart-title">Study time this week</h2></div><span class="analytics-total" id="analytics-total">2.5h</span></div><div class="analytics-chart" id="analytics-chart" aria-label="Study time chart"></div></section>
+              <section class="panel consistency-panel"><span class="consistency-art">✦</span><p class="panel-kicker">YOUR LEARNING RHYTHM</p><h2>Steady beats<br><em>perfect.</em></h2><p>You’ve shown up on 4 of the last 7 days. A short study session today can keep the habit growing.</p><div class="consistency-track"><span style="width:57%"></span></div><small>4 of 7 days active</small></section>
+            </div>
+            <div class="analytics-bottom-grid">
+              <section class="panel mastery-panel"><div class="panel-heading"><div><p class="panel-kicker">SKILLS IN MOTION</p><h2>Course progress</h2></div><button class="subtle-link" type="button" data-open-view="courses">View courses <span aria-hidden="true">→</span></button></div><div id="mastery-list" class="mastery-list"></div></section>
+              <section class="panel insight-panel"><span class="ai-mark" aria-hidden="true">✦</span><p class="panel-kicker">A NOTE FROM YOUR AI TUTOR</p><h2>You learn best in small sessions.</h2><p>Your progress is strongest when you return to a course a few times each week. Try a 15-minute focus sprint between classes.</p><button class="tutor-open-link" type="button" data-open-tutor>Plan a study session <span aria-hidden="true">↗</span></button></section>
+            </div>
+          </section>
+
+          <section class="app-view" id="view-instructor" aria-labelledby="instructor-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">TEACHING, MADE A LITTLE EASIER</p><h1 id="instructor-title">Instructor studio</h1><p>Plan courses, support learners, and keep an eye on class progress.</p></div><button class="button" type="button" data-create-course>＋ Create a course</button></div>
+            <div class="teacher-stats" id="teacher-stats"></div>
+            <div class="teacher-layout">
+              <section class="panel teacher-courses-panel"><div class="panel-heading"><div><p class="panel-kicker">YOUR TEACHING SPACE</p><h2>Course performance</h2></div><span class="course-count-badge" id="teacher-course-count">4 courses</span></div><div class="teacher-course-list" id="teacher-course-list"></div></section>
+              <section class="panel review-queue-panel"><div class="panel-heading"><div><p class="panel-kicker">LEARNERS NEED YOUR EYES</p><h2>Review queue</h2></div><span class="review-queue-count" id="review-queue-count">0</span></div><div class="instructor-review-list" id="instructor-review-list"></div></section>
+            </div>
+            <section class="panel teaching-calendar"><div class="panel-heading"><div><p class="panel-kicker">YOUR TEACHING CALENDAR</p><h2>Today’s sessions</h2></div><span class="course-count-badge" id="teacher-calendar-date">Today</span></div><div class="teaching-session"><span class="teaching-time">3:30<br><small>PM</small></span><span class="schedule-icon schedule-blue">◉</span><span class="schedule-copy"><strong>Organic Chemistry · Q&amp;A and review</strong><small>Room 04 · 142 learners registered</small></span><span class="session-live-pill"><i></i> STARTS SOON</span></div><div class="teaching-session"><span class="teaching-time">5:00<br><small>PM</small></span><span class="schedule-icon schedule-purple">✧</span><span class="schedule-copy"><strong>Design foundations · Office hours</strong><small>Room 02 · 38 learners registered</small></span><span class="session-upcoming-pill">IN 1H 30M</span></div></section>
+          </section>
+
+          <section class="app-view" id="view-admin" aria-labelledby="admin-title" hidden>
+            <div class="view-heading"><div><p class="eyebrow">EDUNEX PLATFORM OPERATIONS</p><h1 id="admin-title">Admin console</h1><p>A high-level view of platform health and learning activity.</p></div><span class="admin-live-status" id="admin-live-status"><i></i><span id="admin-live-label">Checking service health</span></span></div>
+            <div class="admin-stats" id="admin-stats"></div>
+            <div class="admin-layout">
+              <section class="panel admin-activity-panel"><div class="panel-heading"><div><p class="panel-kicker">PLATFORM PULSE</p><h2>Weekly engagement</h2></div><span class="admin-growth">↑ 12.8%</span></div><div class="admin-chart" id="admin-chart"></div></section>
+              <section class="panel system-health-panel"><div class="panel-heading"><div><p class="panel-kicker">SERVICE STATUS</p><h2>System health</h2></div><span class="system-health-dot"></span></div><div class="system-service"><span><i></i>Web application</span><strong>Operational</strong></div><div class="system-service"><span><i></i>Account service</span><strong id="admin-account-status">Checking</strong></div><div class="system-service"><span><i></i>MongoDB connection</span><strong id="admin-database-status">Checking</strong></div><div class="system-health-footer"><span>Last checked</span><strong id="admin-last-checked">Just now</strong></div></section>
+            </div>
+            <div class="admin-lower-grid">
+              <section class="panel admin-users-panel"><div class="panel-heading"><div><p class="panel-kicker">COMMUNITY SNAPSHOT</p><h2>Recent learners</h2></div><span class="course-count-badge">View all users</span></div><div class="admin-user-row"><span class="admin-user-avatar avatar-green">JM</span><span><strong>Jamie Morgan</strong><small>Student · Joined today</small></span><span class="account-active">Active</span></div><div class="admin-user-row"><span class="admin-user-avatar avatar-peach">SK</span><span><strong>Samira Khan</strong><small>Instructor · Joined yesterday</small></span><span class="account-active">Active</span></div><div class="admin-user-row"><span class="admin-user-avatar avatar-blue">DL</span><span><strong>Devon Lee</strong><small>Student · Joined Dec 1</small></span><span class="account-active">Active</span></div><div class="admin-user-row"><span class="admin-user-avatar avatar-purple">AT</span><span><strong>Alex Turner</strong><small>Student · Joined Dec 1</small></span><span class="account-active">Active</span></div></section>
+              <section class="panel admin-activity-feed"><div class="panel-heading"><div><p class="panel-kicker">RECENT PLATFORM EVENTS</p><h2>Activity feed</h2></div><span class="live-feed-dot">LIVE</span></div><div class="feed-item"><span class="feed-dot feed-green"></span><span><strong>New course published</strong><small>Introduction to data storytelling · 8 min ago</small></span></div><div class="feed-item"><span class="feed-dot feed-blue"></span><span><strong>Milestone reached</strong><small>100 learners completed a course this week</small></span></div><div class="feed-item"><span class="feed-dot feed-peach"></span><span><strong>Live class started</strong><small>Organic Chemistry · Dr. A. Rao</small></span></div><div class="feed-item"><span class="feed-dot feed-purple"></span><span><strong>New instructor joined</strong><small>Maya Chen · Design foundations</small></span></div></section>
+            </div>
+            <p class="preview-disclaimer">Preview mode · Sample platform data is shown here. Admin access is not enabled on this account.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="dialog-title">
+      <form id="profile-form" method="dialog">
+        <button class="dialog-close" type="button" aria-label="Close" data-close-dialog>×</button>
+        <span class="dialog-mark">e</span>
+        <p class="eyebrow">MAKE THIS SPACE YOURS</p>
+        <h2 id="dialog-title">Create your profile</h2>
+        <p class="dialog-intro">Choose a username so your learning space feels like yours.</p>
+        <label class="form-field create-only" id="name-field"><span>Full name</span><input id="full-name" name="fullName" type="text" placeholder="e.g. Jordan Lee" autocomplete="name"></label>
+        <label class="form-field create-only" id="username-field"><span>Username</span><span class="username-input"><i>@</i><input id="username" name="username" type="text" placeholder="jordanlee" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9._-]+" title="Use 3–20 letters, numbers, dots, underscores, or hyphens"></span></label>
+        <label class="form-field"><span id="account-id-label">Email</span><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <label class="form-field"><span>Password</span><input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required></label>
+        <p class="form-note" id="form-note">Your profile is stored in MongoDB. Your password is stored as a secure hash, never as plain text.</p>
+        <button class="button dialog-submit" id="profile-submit" type="submit">Create profile <span aria-hidden="true">→</span></button>
+        <p class="dialog-switch"><span id="switch-copy">Already have a profile?</span> <button type="button" id="mode-toggle">Sign in</button></p>
+        <p class="dialog-error" id="dialog-error" role="alert" hidden></p>
+      </form>
+    </dialog>
+
+    <dialog class="course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">
+      <div class="course-dialog-shell">
+        <button class="dialog-close course-dialog-close" type="button" aria-label="Close course details" data-close-course>×</button>
+        <div class="course-dialog-art" id="course-dialog-art"><span id="course-dialog-category"></span><span class="course-dialog-mark" id="course-dialog-mark"></span><span class="course-dialog-level" id="course-dialog-level"></span></div>
+        <div class="course-dialog-content">
+          <p class="eyebrow">YOUR NEXT LEARNING ADVENTURE</p>
+          <h2 id="course-dialog-title">Course title</h2>
+          <p class="course-dialog-description" id="course-dialog-description"></p>
+          <div class="course-detail-meta"><span id="course-dialog-duration"></span><span id="course-dialog-lessons"></span><span id="course-dialog-status"></span></div>
+          <div class="course-detail-progress"><div><strong>Your progress</strong><span id="course-dialog-progress-label">0%</span></div><span class="course-progress-track"><i id="course-dialog-progress-bar"></i></span></div>
+          <div class="lesson-list-heading"><div><p class="panel-kicker">THE COURSE PATH</p><h3>Lessons</h3></div><span id="course-dialog-completed">0 complete</span></div>
+          <div class="lesson-list" id="course-lesson-list"></div>
+          <p class="course-dialog-note" id="course-dialog-note">Complete lessons to build your course progress.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="assignment-dialog" id="assignment-dialog" aria-labelledby="assignment-dialog-title">
+      <form id="assignment-form" method="dialog">
+        <button class="dialog-close" type="button" aria-label="Close assignment" data-close-assignment>×</button>
+        <p class="eyebrow" id="assignment-dialog-course"></p>
+        <span class="assignment-dialog-type" id="assignment-dialog-type">ASSIGNMENT</span>
+        <h2 id="assignment-dialog-title">Assignment title</h2>
+        <div class="assignment-dialog-meta"><span id="assignment-dialog-due"></span><span id="assignment-dialog-points"></span></div>
+        <p class="assignment-instructions" id="assignment-dialog-instructions"></p>
+        <label class="submission-label" for="assignment-response">Your response</label>
+        <textarea id="assignment-response" rows="6" placeholder="Write a few notes or paste your response here..." required></textarea>
+        <p class="assignment-dialog-note">Submissions in this preview are saved in this browser.</p>
+        <button class="button assignment-submit" id="assignment-submit" type="submit">Submit assignment <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="create-course-dialog" id="create-course-dialog" aria-labelledby="create-course-title">
+      <form id="create-course-form" method="dialog">
+        <button class="dialog-close" type="button" aria-label="Close course builder" data-close-create-course>×</button>
+        <span class="dialog-mark">✧</span>
+        <p class="eyebrow">INSTRUCTOR COURSE BUILDER</p>
+        <h2 id="create-course-title">Create a learning path</h2>
+        <p class="dialog-intro">Draft a course for your learners. It will appear in the student course catalog in this preview.</p>
+        <label class="form-field"><span>Course title</span><input id="new-course-title" type="text" placeholder="e.g. Creative problem solving" minlength="3" maxlength="70" required></label>
+        <label class="form-field"><span>Category</span><select id="new-course-category" required><option value="Technology">Technology</option><option value="Design">Design</option><option value="Business">Business</option><option value="Personal growth">Personal growth</option><option value="Science">Science</option><option value="Mathematics">Mathematics</option><option value="Communication">Communication</option></select></label>
+        <label class="form-field"><span>Course description</span><textarea id="new-course-description" rows="3" placeholder="What will learners be able to do?" minlength="15" maxlength="220" required></textarea></label>
+        <button class="button dialog-submit" type="submit">Publish course <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="grade-dialog" id="grade-dialog" aria-labelledby="grade-title">
+      <form id="grade-form" method="dialog">
+        <button class="dialog-close" type="button" aria-label="Close review" data-close-grade>×</button>
+        <p class="eyebrow" id="grade-course"></p>
+        <h2 id="grade-title">Review submission</h2>
+        <div class="learner-submission"><span class="submission-author">JM</span><span><strong>Jamie Morgan</strong><small>Submitted just now</small></span></div>
+        <p class="submission-response" id="grade-response"></p>
+        <label class="form-field grade-score-field"><span>Score out of <b id="grade-max-points">20</b></span><input id="grade-score" type="number" min="0" max="20" required></label>
+        <label class="form-field"><span>Feedback for learner</span><textarea id="grade-feedback" rows="3" placeholder="Share one specific thing they did well and one next step."></textarea></label>
+        <button class="button dialog-submit" type="submit">Save grade <span aria-hidden="true">✓</span></button>
+      </form>
+    </dialog>
+
+    <button class="tutor-fab" id="tutor-fab" type="button" aria-label="Open AI tutor" aria-expanded="false"><span aria-hidden="true">✦</span><span>Ask AI tutor</span></button>
+    <section class="tutor-panel" id="tutor-panel" aria-label="EduNex AI tutor" hidden>
+      <header class="tutor-header"><span class="ai-mark">✦</span><span><strong>Your AI tutor</strong><small><i></i>Here to help you learn</small></span><button type="button" class="tutor-close" id="tutor-close" aria-label="Close tutor">×</button></header>
+      <div class="tutor-messages" id="tutor-messages" aria-live="polite"><div class="tutor-message tutor-reply">Hi there! I can help you review a topic, plan a study session, or explain a tricky idea. What are you learning today?</div></div>
+      <div class="tutor-suggestions"><button type="button" data-prompt="Help me make a study plan">Study plan</button><button type="button" data-prompt="Explain a concept simply">Explain a concept</button></div>
+      <form class="tutor-form" id="tutor-form"><label class="sr-only" for="tutor-input">Ask your tutor</label><input id="tutor-input" type="text" placeholder="Ask a question..." autocomplete="off"><button type="submit" aria-label="Send question">↑</button></form>
+      <p class="tutor-disclaimer">Preview tutor · Responses are sample guidance</p>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
