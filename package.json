@@ -4,8 +4,8 @@
   "description": "EduNex Education Website",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
